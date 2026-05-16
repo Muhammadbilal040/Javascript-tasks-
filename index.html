@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>            
+        var ary = [1, 2, 3, 4];
+
+        var sum = 0;
+        for (var i = 0; i < ary.length; i++) {
+            sum += ary [i];
+        }
+        console.log(sum);
+
+    </script>
+
+
+<script>
+    var username = "admin";
+    var password = "1234";
+    var inputUsername = prompt("Enter username:");
+    var inputPassword = prompt("Enter password:");
+
+    if (inputUsername === username && inputPassword === password) {
+        document.write("Login successful!");
+    } else {
+        document.write("wrong credentia  ls.");
+    }
+
+</script>
+
+
+
+
+
+<script>
+
+    function calculateDiscount() {
+    // 1. Input box se user ki value nikalna
+    var billInput = document.getElementById("billAmount").value;
+    
+    // 2. Text ko number (Float) me badalna
+    var amount = parseFloat(billInput);
+
+    // 3. Validation: Agar input khali ho ya galat ho
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid bill amount!");
+        return;
+    }
+
+    // 4. Discount variable banana
+    var discountPercentage = 0;
+
+    // 5. Basic If-Else Conditions (Jo image me hain)
+    if (amount > 5000) {
+        discountPercentage = 20; // Above 5000 -> 20%
+    } 
+    else if (amount > 2000) {
+        discountPercentage = 10; // Above 2000 -> 10%
+    } 
+    else {
+        discountPercentage = 0;  // Otherwise -> no discount
+    }
+
+    // 6. Basic Math Calculations
+    var discountAmount = (amount * discountPercentage) / 100;
+    var finalAmount = amount - discountAmount;
+
+    // 7. Results ko screen par print/show karwana
+    document.getElementById("origAmount").innerText = "Rs " + amount;
+    document.getElementById("discountPercent").innerText = discountPercentage + "%";
+    document.getElementById("discountSaved").innerText = "Rs " + discountAmount;
+    document.getElementById("finalBill").innerText = "Rs " + finalAmount;
+
+    // 8. Result waale box ko visible (show) karna
+    document.getElementById("resultBox").style.display = "block";
+}
+
+
+</script>    
+</body>
+</html>

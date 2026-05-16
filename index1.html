@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Discount Calculator</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .container {
+            background-color: white;
+            width: 350px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            width: 96%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            text-align: left;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Shopping Calculator</h2>
+        <p>Offer: Above 5000 (20%) | Above 2000 (10%)</p>
+        
+        <input type="number" id="amountInput" placeholder="Enter Total Bill Amount">
+        
+        <button onclick="checkDiscount()">Calculate Bill</button>
+
+        <div class="result">
+            <p><strong>Discount %:</strong> <span id="percentText">0%</span></p>
+            <p><strong>Discount Amount:</strong> Rs <span id="savedText">0</span></p>
+            <p><strong>Final Bill:</strong> Rs <span id="finalText">0</span></p>
+        </div>
+    </div>
+
+    <script>
+        function checkDiscount() {
+            var bill = document.getElementById("amountInput").value;
+            var amount = parseFloat(bill);
+
+
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid amount!");
+                return;
+            }
+
+            var discount = 0;
+
+            //  If-Else Conditions
+            if (amount > 5000) {
+                discount = 20;
+            } 
+            else if (amount > 2000) {
+                discount = 10;
+            } 
+            else {
+                discount = 0;
+            }
+
+            //  Basic Maths
+            var discountValue = (amount * discount) / 100;
+            var totalPayable = amount - discountValue;
+
+            // screen par text change ho ga 
+            document.getElementById("percentText").innerText = discount + "%";
+            document.getElementById("savedText").innerText = discountValue;
+            document.getElementById("finalText").innerText = totalPayable;
+        }
+    </script>
+
+</body>
+</html>
